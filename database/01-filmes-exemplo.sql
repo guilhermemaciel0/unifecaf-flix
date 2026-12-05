@@ -1,7 +1,3 @@
--- BASE DO PROJETO: script próprio, pois o material não disponibiliza o SQL citado no enunciado.
--- Os títulos e as sinopses abaixo são fictícios e servem para testar a API.
--- Execute dentro do banco escolhido (padrão: unifecaf_flix).
--- Não apaga tabelas nem altera filmes já existentes com o mesmo ID.
 SET NAMES utf8mb4;
 
 CREATE TABLE IF NOT EXISTS filme (
