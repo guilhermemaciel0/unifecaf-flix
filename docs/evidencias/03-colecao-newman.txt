@@ -1,0 +1,97 @@
+newman
+
+UniFECAF Flix — base de exemplo
+
+→ 01 - Listar todos os filmes
+  GET http://127.0.0.1:33000/v1/controle-filmes/filme [200 OK, 1.65kB, 14ms]
+  ✓  Status HTTP 200
+  ✓  Resposta JSON
+  ✓  Lista persistida de exemplo
+
+→ 02 - Buscar filme pelo ID
+  GET http://127.0.0.1:33000/v1/controle-filmes/filme/1 [200 OK, 490B, 3ms]
+  ✓  Status HTTP 200
+  ✓  Resposta JSON
+  ✓  Filme de ID 1
+
+→ 03 - Filtrar por parte do nome
+  GET http://127.0.0.1:33000/v1/controle-filmes/filtro/filme?nome=Horizonte [200 OK, 509B, 3ms]
+  ✓  Status HTTP 200
+  ✓  Resposta JSON
+  ✓  Trecho do título
+
+→ 04 - Filtrar por sinopse
+  GET http://127.0.0.1:33000/v1/controle-filmes/filtro/filme?nome=astronauta [200 OK, 509B, 2ms]
+  ✓  Status HTTP 200
+  ✓  Resposta JSON
+  ✓  Termo presente na sinopse
+
+→ 05 - Filtro sem correspondência
+  GET http://127.0.0.1:33000/v1/controle-filmes/filtro/filme?nome=xyznaoexistexyz [200 OK, 273B, 2ms]
+  ✓  Status HTTP 200
+  ✓  Resposta JSON
+  ✓  Lista vazia
+
+→ 06 - ID válido inexistente
+  GET http://127.0.0.1:33000/v1/controle-filmes/filme/4294967295 [404 Not Found, 285B, 2ms]
+  ✓  Status HTTP 404
+  ✓  Resposta JSON
+  ✓  Filme não encontrado
+
+→ 07 - ID inválido
+  GET http://127.0.0.1:33000/v1/controle-filmes/filme/abc [400 Bad Request, 307B, 2ms]
+  ✓  Status HTTP 400
+  ✓  Resposta JSON
+  ✓  Erro de validação
+
+→ 08 - Filtro sem parâmetro
+  GET http://127.0.0.1:33000/v1/controle-filmes/filtro/filme [400 Bad Request, 314B, 2ms]
+  ✓  Status HTTP 400
+  ✓  Resposta JSON
+  ✓  Erro de validação
+
+→ 09 - Filtro vazio
+  GET http://127.0.0.1:33000/v1/controle-filmes/filtro/filme?nome=%20%20 [400 Bad Request, 314B, 1ms]
+  ✓  Status HTTP 400
+  ✓  Resposta JSON
+  ✓  Rejeita espaços
+
+→ 10 - Texto parecido com comando SQL
+  GET http://127.0.0.1:33000/v1/controle-filmes/filtro/filme?nome=%27%20OR%201%3D1%20-- [200 OK, 273B, 1ms]
+  ✓  Status HTTP 200
+  ✓  Resposta JSON
+  ✓  Entrada não altera a consulta
+
+→ 11 - Porcentagem literal
+  GET http://127.0.0.1:33000/v1/controle-filmes/filtro/filme?nome=%25 [200 OK, 273B, 1ms]
+  ✓  Status HTTP 200
+  ✓  Resposta JSON
+  ✓  Curinga não lista todo o catálogo
+
+→ 12 - Busca sem acentos e com caixa diferente
+  GET http://127.0.0.1:33000/v1/controle-filmes/filtro/filme?nome=SAO%20PAULO [200 OK, 505B, 1ms]
+  ✓  Status HTTP 200
+  ✓  Resposta JSON
+  ✓  Comparação da base de exemplo
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              12 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              12 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               0 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              36 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 174ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 2.72kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 2ms [min: 1ms, max: 14ms, s.d.: 3ms] │
+└─────────────────────────────────────────────────────────────┘
+(node:125) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

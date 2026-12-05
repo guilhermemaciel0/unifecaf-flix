@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome=astronauta"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  nome: astronauta
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status HTTP 200", () => pm.response.to.have.status(200));
+      pm.test("Resposta JSON", () => pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json"));
+      const body = pm.response.json();
+      pm.test("Termo presente na sinopse", () => { pm.expect(body.quantidade).to.equal(1); pm.expect(body.filmes[0].sinopse).to.include("astronauta"); pm.expect(body.filmes[0].nome.toLowerCase()).not.to.include("astronauta"); });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,23 @@
+
+> unifecaf-flix-api@1.0.0 test
+> node --test tests/api.test.js
+
+✔ GET /filme retorna lista e quantidade em JSON (26.883132ms)
+✔ GET /filme/1 retorna o recurso solicitado (7.188535ms)
+✔ ID inexistente retorna 404 (5.118598ms)
+✔ IDs inválidos retornam 400 antes de consultar o Model (15.708423ms)
+✔ filtro remove espaços e repassa o termo ao Model (2.770984ms)
+✔ busca sem correspondência é uma lista vazia com 200 (2.413552ms)
+✔ filtros ausentes, vazios, repetidos ou longos retornam 400 (5.163274ms)
+Falha interna da API: Error
+✔ falha no banco retorna 500 sem expor SQL ou senha ao cliente (2.86191ms)
+✔ rota desconhecida retorna 404 em JSON (2.166473ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 236.177439
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.

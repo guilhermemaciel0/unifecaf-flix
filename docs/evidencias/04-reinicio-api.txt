@@ -1,0 +1,4 @@
+API encerrada e iniciada novamente.
+Catálogo antes e depois: seis filmes, com conteúdo idêntico.
+Banco utilizado: MySQL 8.4.7, dados persistidos no disco.
+Resultado: aprovado.

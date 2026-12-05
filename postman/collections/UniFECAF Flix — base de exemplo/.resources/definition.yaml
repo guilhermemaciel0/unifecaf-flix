@@ -1,0 +1,4 @@
+$kind: collection
+description: API de Guilherme Santos Maciel. Requer o MySQL e a base própria incluída em database/01-filmes-exemplo.sql, com seis filmes fictícios.
+variables:
+  baseUrl: http://127.0.0.1:3000

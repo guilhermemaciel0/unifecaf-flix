@@ -1,0 +1,26 @@
+
+> unifecaf-flix-api@1.0.0 test:integration
+> node --env-file-if-exists=.env --test tests/mysql.test.js
+
+.env not found. Continuing without it.
+▶ integração HTTP + Model + MySQL real
+  ✔ lista os seis filmes persistidos (14.563169ms)
+  ✔ busca por ID e preserva a data no formato YYYY-MM-DD (3.889664ms)
+  ✔ filtra por parte do nome sem diferenciar caixa ou acento (7.39953ms)
+  ✔ filtra por termo que só aparece na sinopse (1.877191ms)
+  ✔ consulta sem resultado e tentativa de SQL injection não listam filmes (2.893637ms)
+  ✔ curingas SQL são tratados como texto literal (4.433855ms)
+  ✔ ID válido ausente retorna 404 (1.504395ms)
+  ✔ ID inválido e filtro sem parâmetro retornam 400 (1.775199ms)
+✔ integração HTTP + Model + MySQL real (63.531793ms)
+ℹ Banco: MySQL 8.4.7
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.998771
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+.env not found. Continuing without it.
